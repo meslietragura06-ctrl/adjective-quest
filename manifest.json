@@ -1,0 +1,19 @@
+{
+  "name": "Adjective Quest: The Grammar Challenge",
+  "short_name": "Adjective Quest",
+  "description": "An interactive Grade 7 English learning game about Degrees of Comparison of Adjectives.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f4ff",
+  "theme_color": "#5146c9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

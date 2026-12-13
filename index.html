@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjective Quest</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5146c9">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: Arial, sans-serif;
+  background: #f0f4ff; color: #26324b; text-align: center;
+}
+header { background: #5146c9; color: white; padding: 25px 15px; }
+header h1 { margin: 5px; font-size: 30px; }
+.container { max-width: 650px; margin: 25px auto; padding: 20px; }
+.card {
+  background: white; border-radius: 18px; padding: 25px;
+  box-shadow: 0 4px 12px #0001;
+}
+button {
+  background: #5146c9; color: white; border: none;
+  padding: 13px 20px; border-radius: 10px; margin: 7px;
+  font-size: 16px; cursor: pointer;
+}
+button:hover { background: #392e9e; }
+button:disabled { background: #aaa; cursor: not-allowed; }
+.option {
+  display: block; width: 100%; background: #e9eaff; color: #26324b;
+  margin: 10px 0; border: 2px solid transparent;
+}
+.option:hover { background: #d8d9ff; }
+#feedback { font-weight: bold; margin: 15px; min-height: 25px; }
+#progress { background: #ddd; height: 12px; border-radius: 20px; margin: 15px 0; overflow: hidden; }
+#bar { background: #36b87b; height: 100%; width: 0%; }
+.hidden { display: none; }
+.level { background: #f2f0ff; padding: 15px; border-radius: 12px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏆 ADJECTIVE QUEST</h1>
+  <p>The Grammar Challenge!</p>
+  <p>Grade 7 English</p>
+</header>
+<div class="container">
+<section id="home" class="card">
+  <h2>Welcome, Grammar Explorer!</h2>
+  <p>Complete the three levels and become a Grammar Champion!</p>
+  <div class="level">🌟 Level 1: Adjective Explorer</div>
+  <div class="level">⚔️ Level 2: Comparison Challenge</div>
+  <div class="level">👑 Level 3: Grammar Master</div>
+  <p>Earn 10 points for every correct answer!</p>
+  <button onclick="startGame()">START GAME 🚀</button>
+</section>
+<section id="game" class="card hidden">
+  <h2 id="levelTitle"></h2>
+  <p id="questionNumber"></p>
+  <div id="progress"><div id="bar"></div></div>
+  <h3 id="question"></h3>
+  <div id="choices"></div>
+  <p id="feedback"></p>
+  <button id="next" onclick="nextQuestion()" disabled>NEXT QUESTION →</button>
+  <h3>⭐ Score: <span id="score">0</span></h3>
+</section>
+<section id="result" class="card hidden">
+  <h1>🏆 GRAMMAR CHAMPION!</h1>
+  <h2>Congratulations!</h2>
+  <p>You completed all three levels!</p>
+  <h2 id="finalScore"></h2>
+  <h3 id="award"></h3>
+  <button onclick="location.reload()">PLAY AGAIN 🔄</button>
+</section>
+</div>
+<script>
+const levels = [
+{ title: "🌟 LEVEL 1: ADJECTIVE EXPLORER", questions: [
+{ q: "What is an adjective?", a: ["A word that names a person","A word that describes a noun or pronoun","A word that shows action","A word that connects sentences"], correct: 1, explain: "An adjective describes a noun or pronoun." },
+{ q: "Which word is the adjective in this sentence: The beautiful flower blooms.", a: ["Flower","Blooms","Beautiful","The"], correct: 2, explain: "Beautiful describes the flower." },
+{ q: "Which of the following is an adjective?", a: ["Quickly","Happiness","Tall","Run"], correct: 2, explain: "Tall describes a person's or object's height." }
+]},
+{ title: "⚔️ LEVEL 2: COMPARISON CHALLENGE", questions: [
+{ q: "Which degree uses the base form of an adjective?", a: ["Comparative","Superlative","Positive","Irregular"], correct: 2, explain: "The positive degree is the basic form." },
+{ q: "Which degree compares TWO persons or things?", a: ["Positive","Comparative","Superlative","None"], correct: 1, explain: "Comparative degree compares two." },
+{ q: "Which degree shows the highest quality among THREE OR MORE?", a: ["Positive","Comparative","Superlative","Regular"], correct: 2, explain: "Superlative degree shows the highest level." },
+{ q: "What is the comparative form of TALL?", a: ["Tallest","More tall","Taller","Most tall"], correct: 2, explain: "Add -er to form taller." }
+]},
+{ title: "👑 LEVEL 3: GRAMMAR MASTER", questions: [
+{ q: "What is the superlative form of SMALL?", a: ["Smaller","Smallest","More small","Most smaller"], correct: 1, explain: "Add -est to form smallest." },
+{ q: "What is the comparative form of BEAUTIFUL?", a: ["Beautifuler","Beautifullest","More beautiful","Most beautiful"], correct: 2, explain: "Use MORE for this longer adjective." },
+{ q: "What is the comparative form of GOOD?", a: ["Gooder","Best","Better","More good"], correct: 2, explain: "Good is irregular. Its comparative form is better." },
+{ q: "What is the superlative form of BAD?", a: ["Badder","Worst","Worse","Most bad"], correct: 1, explain: "Bad is irregular. Its superlative form is worst." },
+{ q: "Which set shows the correct degrees of comparison?", a: ["Good, gooder, goodest","Good, better, best","Good, more good, most good","Good, best, better"], correct: 1, explain: "Good, better, and best are the correct forms." }
+]}
+];
+let levelIndex = 0, questionIndex = 0, score = 0, answered = false;
+function startGame() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  showQuestion();
+}
+function showQuestion() {
+  answered = false;
+  const level = levels[levelIndex], item = level.questions[questionIndex];
+  document.getElementById("levelTitle").textContent = level.title;
+  document.getElementById("questionNumber").textContent = "Question " + (questionIndex + 1) + " of " + level.questions.length;
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("score").textContent = score;
+  const total = levels.reduce((sum, l) => sum + l.questions.length, 0);
+  const completed = levels.slice(0, levelIndex).reduce((sum, l) => sum + l.questions.length, 0) + questionIndex;
+  document.getElementById("bar").style.width = (completed / total * 100) + "%";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").disabled = true;
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+  item.a.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.textContent = choice; button.className = "option";
+    button.onclick = () => checkAnswer(index);
+    choices.appendChild(button);
+  });
+}
+function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+  const item = levels[levelIndex].questions[questionIndex];
+  const buttons = document.querySelectorAll(".option");
+  if (selected === item.correct) {
+    score += 10;
+    document.getElementById("feedback").textContent = "✅ Correct! " + item.explain;
+  } else {
+    document.getElementById("feedback").textContent = "❌ Not quite! Correct answer: " + item.a[item.correct] + ". " + item.explain;
+  }
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+    if (index === item.correct) button.style.background = "#b9f2d1";
+    if (index === selected && selected !== item.correct) button.style.background = "#ffcaca";
+  });
+  document.getElementById("score").textContent = score;
+  document.getElementById("next").disabled = false;
+}
+function nextQuestion() {
+  questionIndex++;
+  if (questionIndex >= levels[levelIndex].questions.length) { levelIndex++; questionIndex = 0; }
+  if (levelIndex >= levels.length) showResults(); else showQuestion();
+}
+function showResults() {
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("finalScore").textContent = "⭐ Your Score: " + score + " / 120";
+  let award = "";
+  if (score >= 100) award = "🥇 Grammar Superstar!";
+  else if (score >= 70) award = "🥈 Grammar Achiever!";
+  else award = "🌟 Grammar Explorer! Keep practicing!";
+  document.getElementById("award").textContent = award;
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,167 +1,769 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adjective Quest</title>
+<title>Adjective Quest: The Grammar Challenge!</title>
+
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#5146c9">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+
 <style>
 * { box-sizing: border-box; }
+
 body {
-  margin: 0; font-family: Arial, sans-serif;
-  background: #f0f4ff; color: #26324b; text-align: center;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #26324b;
+  text-align: center;
 }
-header { background: #5146c9; color: white; padding: 25px 15px; }
-header h1 { margin: 5px; font-size: 30px; }
-.container { max-width: 650px; margin: 25px auto; padding: 20px; }
+
+header {
+  background: #5146c9;
+  color: white;
+  padding: 22px 15px;
+}
+
+header h1 {
+  margin: 5px;
+  font-size: 28px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 22px auto;
+  padding: 15px;
+}
+
 .card {
-  background: white; border-radius: 18px; padding: 25px;
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
   box-shadow: 0 4px 12px #0001;
+  margin-bottom: 20px;
 }
+
 button {
-  background: #5146c9; color: white; border: none;
-  padding: 13px 20px; border-radius: 10px; margin: 7px;
-  font-size: 16px; cursor: pointer;
+  background: #5146c9;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 10px;
+  margin: 7px;
+  font-size: 16px;
+  cursor: pointer;
 }
+
 button:hover { background: #392e9e; }
-button:disabled { background: #aaa; cursor: not-allowed; }
-.option {
-  display: block; width: 100%; background: #e9eaff; color: #26324b;
-  margin: 10px 0; border: 2px solid transparent;
+
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
 }
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #c9cce5;
+  border-radius: 9px;
+  font-size: 16px;
+  color: #26324b;
+  background: white;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  background: #e9eaff;
+  color: #26324b;
+  margin: 10px 0;
+  border: 2px solid transparent;
+  text-align: left;
+}
+
 .option:hover { background: #d8d9ff; }
-#feedback { font-weight: bold; margin: 15px; min-height: 25px; }
-#progress { background: #ddd; height: 12px; border-radius: 20px; margin: 15px 0; overflow: hidden; }
-#bar { background: #36b87b; height: 100%; width: 0%; }
+
+#feedback, #reviewFeedback {
+  font-weight: bold;
+  margin: 15px 0;
+  min-height: 25px;
+}
+
+#progress {
+  background: #ddd;
+  height: 12px;
+  border-radius: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+#bar {
+  background: #36b87b;
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s;
+}
+
 .hidden { display: none; }
-.level { background: #f2f0ff; padding: 15px; border-radius: 12px; margin: 10px 0; }
+
+.level {
+  background: #f2f0ff;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.lesson-topic {
+  background: #f2f0ff;
+  border-left: 5px solid #5146c9;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 13px 0;
+  text-align: left;
+}
+
+.lesson-topic h3 {
+  color: #5146c9;
+  margin-top: 0;
+}
+
+.lesson-topic p {
+  line-height: 1.6;
+  margin-bottom: 5px;
+}
+
+.example {
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.small-note {
+  color: #667085;
+  font-size: 14px;
+}
+
+.student-name {
+  color: #5146c9;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: 23px; }
+  .card { padding: 18px; }
+  button { font-size: 15px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>🏆 ADJECTIVE QUEST</h1>
   <p>The Grammar Challenge!</p>
   <p>Grade 7 English</p>
 </header>
+
 <div class="container">
+
+<!-- WELCOME SCREEN -->
 <section id="home" class="card">
   <h2>Welcome, Grammar Explorer!</h2>
-  <p>Complete the three levels and become a Grammar Champion!</p>
+  <p>Learn about adjectives, complete the lesson, and take on the grammar challenge!</p>
+
+  <div class="level">📖 Lesson Proper: Learn the Rules</div>
+  <div class="level">🎯 Quick Review: Test Your Understanding</div>
   <div class="level">🌟 Level 1: Adjective Explorer</div>
   <div class="level">⚔️ Level 2: Comparison Challenge</div>
   <div class="level">👑 Level 3: Grammar Master</div>
-  <p>Earn 10 points for every correct answer!</p>
-  <button onclick="startGame()">START GAME 🚀</button>
+
+  <p>Earn 10 points for every correct answer in the main quiz!</p>
+  <button onclick="showStudentForm()">START LEARNING 🚀</button>
 </section>
+
+<!-- STUDENT INFORMATION -->
+<section id="studentForm" class="card hidden">
+  <h2>📝 Student Information</h2>
+  <p>Please complete your information before proceeding.</p>
+
+  <form id="studentDetails" onsubmit="saveStudentInfo(event)">
+    <label for="studentName">Full Name *</label>
+    <input
+      type="text"
+      id="studentName"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label for="gradeLevel">Grade Level *</label>
+    <select id="gradeLevel" required>
+      <option value="">Select your grade level</option>
+      <option value="Grade 7">Grade 7</option>
+      <option value="Grade 8">Grade 8</option>
+      <option value="Grade 9">Grade 9</option>
+      <option value="Grade 10">Grade 10</option>
+    </select>
+
+    <label for="studentSection">Section (Optional)</label>
+    <input
+      type="text"
+      id="studentSection"
+      placeholder="Enter your section"
+    >
+
+    <button type="submit">CONTINUE TO LESSON →</button>
+  </form>
+</section>
+
+<!-- LESSON PROPER -->
+<section id="lesson" class="card hidden">
+  <h2>📖 LESSON PROPER</h2>
+  <p>Topic: Degrees of Comparison of Adjectives</p>
+  <p class="small-note">Read and understand each topic before taking the quick review.</p>
+
+  <div class="lesson-topic">
+    <h3>1. What is an Adjective?</h3>
+    <p>An adjective is a word that describes a noun or pronoun. It tells us more about a person, place, animal, or thing.</p>
+    <div class="example">
+      Example: The <b>beautiful</b> flower is blooming.<br>
+      The word <b>beautiful</b> describes the flower.
+    </div>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>2. What is a Degree of Comparison?</h3>
+    <p>A degree of comparison is the form of an adjective used to describe or compare the qualities of persons, animals, places, or things.</p>
+    <p>There are three degrees: positive, comparative, and superlative.</p>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>3. Positive Degree</h3>
+    <p>The positive degree is the basic form of an adjective. It describes a quality without making a comparison.</p>
+    <div class="example">
+      Example: Ana is <b>tall</b>.<br>
+      The word <b>tall</b> simply describes Ana.
+    </div>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>4. Comparative Degree</h3>
+    <p>The comparative degree compares two persons, animals, places, or things. It often uses <b>-er</b> or the word <b>more</b>. The word <b>than</b> is commonly used in a sentence.</p>
+    <div class="example">
+      Example: Ana is <b>taller than</b> Mia.<br>
+      The sentence compares two people.
+    </div>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>5. Superlative Degree</h3>
+    <p>The superlative degree compares three or more persons, animals, places, or things. It often uses <b>-est</b> or the word <b>most</b>.</p>
+    <div class="example">
+      Example: Ana is the <b>tallest</b> among the three girls.<br>
+      The sentence shows the highest degree of height.
+    </div>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>6. Formation Rules</h3>
+
+    <p><b>Rule 1: Short adjectives</b></p>
+    <p>Add <b>-er</b> for comparative and <b>-est</b> for superlative.</p>
+    <div class="example">
+      Tall → Taller → Tallest<br>
+      Small → Smaller → Smallest
+    </div>
+
+    <p><b>Rule 2: Adjectives ending in -e</b></p>
+    <p>Add <b>-r</b> and <b>-st</b>.</p>
+    <div class="example">
+      Nice → Nicer → Nicest
+    </div>
+
+    <p><b>Rule 3: Adjectives ending in consonant + y</b></p>
+    <p>Change <b>y</b> to <b>i</b>, then add <b>-er</b> or <b>-est</b>.</p>
+    <div class="example">
+      Happy → Happier → Happiest
+    </div>
+
+    <p><b>Rule 4: Some short adjectives</b></p>
+    <p>Double the final consonant before adding <b>-er</b> or <b>-est</b> when the adjective ends in consonant-vowel-consonant.</p>
+    <div class="example">
+      Big → Bigger → Biggest
+    </div>
+
+    <p><b>Rule 5: Longer adjectives</b></p>
+    <p>Use <b>more</b> for comparative and <b>most</b> for superlative.</p>
+    <div class="example">
+      Beautiful → More beautiful → Most beautiful
+    </div>
+
+    <p><b>Rule 6: Irregular adjectives</b></p>
+    <p>Some adjectives have special forms that do not follow the usual rules.</p>
+    <div class="example">
+      Good → Better → Best<br>
+      Bad → Worse → Worst
+    </div>
+  </div>
+
+  <div class="lesson-topic">
+    <h3>⭐ Remember!</h3>
+    <p><b>Positive:</b> Describes without comparing.</p>
+    <p><b>Comparative:</b> Compares two.</p>
+    <p><b>Superlative:</b> Compares three or more and shows the highest degree.</p>
+  </div>
+
+  <p>Great job! You have finished the lesson. Are you ready to review what you learned?</p>
+  <button onclick="startReview()">TAKE THE QUICK REVIEW →</button>
+</section>
+
+<!-- QUICK REVIEW -->
+<section id="review" class="card hidden">
+  <h2>🎯 QUICK REVIEW</h2>
+  <p>Answer these three questions before entering the main challenge.</p>
+  <p id="reviewNumber"></p>
+  <div id="reviewProgress"></div>
+  <h3 id="reviewQuestion"></h3>
+  <div id="reviewChoices"></div>
+  <p id="reviewFeedback"></p>
+  <button id="reviewNext" onclick="nextReviewQuestion()" disabled>NEXT →</button>
+</section>
+
+<!-- MAIN GAME -->
 <section id="game" class="card hidden">
+  <p>Student: <span id="gameStudent" class="student-name"></span></p>
   <h2 id="levelTitle"></h2>
   <p id="questionNumber"></p>
+
   <div id="progress"><div id="bar"></div></div>
+
   <h3 id="question"></h3>
   <div id="choices"></div>
   <p id="feedback"></p>
-  <button id="next" onclick="nextQuestion()" disabled>NEXT QUESTION →</button>
+
+  <button id="next" onclick="nextQuestion()" disabled>
+    NEXT QUESTION →
+  </button>
+
   <h3>⭐ Score: <span id="score">0</span></h3>
 </section>
+
+<!-- RESULTS -->
 <section id="result" class="card hidden">
   <h1>🏆 GRAMMAR CHAMPION!</h1>
   <h2>Congratulations!</h2>
   <p>You completed all three levels!</p>
+
+  <p><b>Student Name:</b> <span id="resultName"></span></p>
+  <p><b>Grade Level:</b> <span id="resultGrade"></span></p>
+  <p><b>Section:</b> <span id="resultSection"></span></p>
+
   <h2 id="finalScore"></h2>
   <h3 id="award"></h3>
+
   <button onclick="location.reload()">PLAY AGAIN 🔄</button>
 </section>
+
 </div>
+
 <script>
-const levels = [
-{ title: "🌟 LEVEL 1: ADJECTIVE EXPLORER", questions: [
-{ q: "What is an adjective?", a: ["A word that names a person","A word that describes a noun or pronoun","A word that shows action","A word that connects sentences"], correct: 1, explain: "An adjective describes a noun or pronoun." },
-{ q: "Which word is the adjective in this sentence: The beautiful flower blooms.", a: ["Flower","Blooms","Beautiful","The"], correct: 2, explain: "Beautiful describes the flower." },
-{ q: "Which of the following is an adjective?", a: ["Quickly","Happiness","Tall","Run"], correct: 2, explain: "Tall describes a person's or object's height." }
-]},
-{ title: "⚔️ LEVEL 2: COMPARISON CHALLENGE", questions: [
-{ q: "Which degree uses the base form of an adjective?", a: ["Comparative","Superlative","Positive","Irregular"], correct: 2, explain: "The positive degree is the basic form." },
-{ q: "Which degree compares TWO persons or things?", a: ["Positive","Comparative","Superlative","None"], correct: 1, explain: "Comparative degree compares two." },
-{ q: "Which degree shows the highest quality among THREE OR MORE?", a: ["Positive","Comparative","Superlative","Regular"], correct: 2, explain: "Superlative degree shows the highest level." },
-{ q: "What is the comparative form of TALL?", a: ["Tallest","More tall","Taller","Most tall"], correct: 2, explain: "Add -er to form taller." }
-]},
-{ title: "👑 LEVEL 3: GRAMMAR MASTER", questions: [
-{ q: "What is the superlative form of SMALL?", a: ["Smaller","Smallest","More small","Most smaller"], correct: 1, explain: "Add -est to form smallest." },
-{ q: "What is the comparative form of BEAUTIFUL?", a: ["Beautifuler","Beautifullest","More beautiful","Most beautiful"], correct: 2, explain: "Use MORE for this longer adjective." },
-{ q: "What is the comparative form of GOOD?", a: ["Gooder","Best","Better","More good"], correct: 2, explain: "Good is irregular. Its comparative form is better." },
-{ q: "What is the superlative form of BAD?", a: ["Badder","Worst","Worse","Most bad"], correct: 1, explain: "Bad is irregular. Its superlative form is worst." },
-{ q: "Which set shows the correct degrees of comparison?", a: ["Good, gooder, goodest","Good, better, best","Good, more good, most good","Good, best, better"], correct: 1, explain: "Good, better, and best are the correct forms." }
-]}
-];
-let levelIndex = 0, questionIndex = 0, score = 0, answered = false;
-function startGame() {
+/* STUDENT INFORMATION */
+
+let student = {
+  name: "",
+  grade: "",
+  section: ""
+};
+
+function showStudentForm() {
   document.getElementById("home").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-  showQuestion();
+  document.getElementById("studentForm").classList.remove("hidden");
 }
-function showQuestion() {
-  answered = false;
-  const level = levels[levelIndex], item = level.questions[questionIndex];
-  document.getElementById("levelTitle").textContent = level.title;
-  document.getElementById("questionNumber").textContent = "Question " + (questionIndex + 1) + " of " + level.questions.length;
-  document.getElementById("question").textContent = item.q;
-  document.getElementById("score").textContent = score;
-  const total = levels.reduce((sum, l) => sum + l.questions.length, 0);
-  const completed = levels.slice(0, levelIndex).reduce((sum, l) => sum + l.questions.length, 0) + questionIndex;
-  document.getElementById("bar").style.width = (completed / total * 100) + "%";
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("next").disabled = true;
-  const choices = document.getElementById("choices");
+
+function saveStudentInfo(event) {
+  event.preventDefault();
+
+  student.name = document.getElementById("studentName").value.trim();
+  student.grade = document.getElementById("gradeLevel").value;
+  student.section = document.getElementById("studentSection").value.trim();
+
+  if (!student.name || !student.grade) {
+    alert("Please enter your full name and select your grade level.");
+    return;
+  }
+
+  document.getElementById("studentForm").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+}
+
+/* QUICK REVIEW */
+
+const reviewQuestions = [
+  {
+    q: "Which sentence uses an adjective?",
+    a: [
+      "The dog runs.",
+      "The small dog runs.",
+      "The dog runs quickly.",
+      "The dog is running."
+    ],
+    correct: 1,
+    explain: "Small is an adjective because it describes the dog."
+  },
+  {
+    q: "Which degree compares two persons or things?",
+    a: ["Positive", "Comparative", "Superlative", "Irregular"],
+    correct: 1,
+    explain: "The comparative degree compares two."
+  },
+  {
+    q: "What is the superlative form of happy?",
+    a: ["Happyer", "More happy", "Happier", "Happiest"],
+    correct: 3,
+    explain: "Change y to i, then add -est: happiest."
+  }
+];
+
+let reviewIndex = 0;
+let reviewAnswered = false;
+
+function startReview() {
+  document.getElementById("lesson").classList.add("hidden");
+  document.getElementById("review").classList.remove("hidden");
+  reviewIndex = 0;
+  showReviewQuestion();
+}
+
+function showReviewQuestion() {
+  reviewAnswered = false;
+
+  const item = reviewQuestions[reviewIndex];
+
+  document.getElementById("reviewNumber").textContent =
+    "Review Question " + (reviewIndex + 1) + " of " + reviewQuestions.length;
+
+  document.getElementById("reviewProgress").textContent =
+    "Progress: " + (reviewIndex + 1) + " / " + reviewQuestions.length;
+
+  document.getElementById("reviewQuestion").textContent = item.q;
+  document.getElementById("reviewFeedback").textContent = "";
+
+  const nextButton = document.getElementById("reviewNext");
+  nextButton.disabled = true;
+  nextButton.textContent =
+    reviewIndex === reviewQuestions.length - 1
+      ? "START MAIN QUIZ →"
+      : "NEXT →";
+
+  const choices = document.getElementById("reviewChoices");
   choices.innerHTML = "";
+
   item.a.forEach((choice, index) => {
     const button = document.createElement("button");
-    button.textContent = choice; button.className = "option";
+    button.textContent = choice;
+    button.className = "option";
+    button.onclick = () => checkReviewAnswer(index);
+    choices.appendChild(button);
+  });
+}
+
+function checkReviewAnswer(selected) {
+  if (reviewAnswered) return;
+  reviewAnswered = true;
+
+  const item = reviewQuestions[reviewIndex];
+  const buttons = document.querySelectorAll("#reviewChoices .option");
+
+  if (selected === item.correct) {
+    document.getElementById("reviewFeedback").textContent =
+      "✅ Correct! " + item.explain;
+  } else {
+    document.getElementById("reviewFeedback").textContent =
+      "❌ Not quite! Correct answer: " +
+      item.a[item.correct] + ". " + item.explain;
+  }
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === item.correct) {
+      button.style.background = "#b9f2d1";
+    }
+
+    if (index === selected && selected !== item.correct) {
+      button.style.background = "#ffcaca";
+    }
+  });
+
+  document.getElementById("reviewNext").disabled = false;
+}
+
+function nextReviewQuestion() {
+  reviewIndex++;
+
+  if (reviewIndex >= reviewQuestions.length) {
+    document.getElementById("review").classList.add("hidden");
+    startGame();
+  } else {
+    showReviewQuestion();
+  }
+}
+
+/* MAIN QUIZ QUESTIONS */
+
+const levels = [
+{
+  title: "🌟 LEVEL 1: ADJECTIVE EXPLORER",
+  questions: [
+    {
+      q: "What is an adjective?",
+      a: [
+        "A word that names a person",
+        "A word that describes a noun or pronoun",
+        "A word that shows action",
+        "A word that connects sentences"
+      ],
+      correct: 1,
+      explain: "An adjective describes a noun or pronoun."
+    },
+    {
+      q: "Which word is the adjective in this sentence: The beautiful flower blooms.",
+      a: ["Flower", "Blooms", "Beautiful", "The"],
+      correct: 2,
+      explain: "Beautiful describes the flower."
+    },
+    {
+      q: "Which of the following is an adjective?",
+      a: ["Quickly", "Happiness", "Tall", "Run"],
+      correct: 2,
+      explain: "Tall describes a person's or object's height."
+    }
+  ]
+},
+{
+  title: "⚔️ LEVEL 2: COMPARISON CHALLENGE",
+  questions: [
+    {
+      q: "Which degree uses the base form of an adjective?",
+      a: ["Comparative", "Superlative", "Positive", "Irregular"],
+      correct: 2,
+      explain: "The positive degree is the basic form."
+    },
+    {
+      q: "Which degree compares TWO persons or things?",
+      a: ["Positive", "Comparative", "Superlative", "None"],
+      correct: 1,
+      explain: "Comparative degree compares two."
+    },
+    {
+      q: "Which degree shows the highest quality among THREE OR MORE?",
+      a: ["Positive", "Comparative", "Superlative", "Regular"],
+      correct: 2,
+      explain: "Superlative degree shows the highest level."
+    },
+    {
+      q: "What is the comparative form of TALL?",
+      a: ["Tallest", "More tall", "Taller", "Most tall"],
+      correct: 2,
+      explain: "Add -er to form taller."
+    }
+  ]
+},
+{
+  title: "👑 LEVEL 3: GRAMMAR MASTER",
+  questions: [
+    {
+      q: "What is the superlative form of SMALL?",
+      a: ["Smaller", "Smallest", "More small", "Most smaller"],
+      correct: 1,
+      explain: "Add -est to form smallest."
+    },
+    {
+      q: "What is the comparative form of BEAUTIFUL?",
+      a: ["Beautifuler", "Beautifullest", "More beautiful", "Most beautiful"],
+      correct: 2,
+      explain: "Use MORE for this longer adjective."
+    },
+    {
+      q: "What is the comparative form of GOOD?",
+      a: ["Gooder", "Best", "Better", "More good"],
+      correct: 2,
+      explain: "Good is irregular. Its comparative form is better."
+    },
+    {
+      q: "What is the superlative form of BAD?",
+      a: ["Badder", "Worst", "Worse", "Most bad"],
+      correct: 1,
+      explain: "Bad is irregular. Its superlative form is worst."
+    },
+    {
+      q: "Which set shows the correct degrees of comparison?",
+      a: [
+        "Good, gooder, goodest",
+        "Good, better, best",
+        "Good, more good, most good",
+        "Good, best, better"
+      ],
+      correct: 1,
+      explain: "Good, better, and best are the correct forms."
+    }
+  ]
+}
+];
+
+let levelIndex = 0;
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function startGame() {
+  document.getElementById("review").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+
+  document.getElementById("gameStudent").textContent =
+    student.name + " (" + student.grade + ")";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  const level = levels[levelIndex];
+  const item = level.questions[questionIndex];
+
+  document.getElementById("levelTitle").textContent = level.title;
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (questionIndex + 1) +
+    " of " + level.questions.length;
+
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("score").textContent = score;
+
+  const total = levels.reduce(
+    (sum, l) => sum + l.questions.length, 0
+  );
+
+  const completed =
+    levels.slice(0, levelIndex).reduce(
+      (sum, l) => sum + l.questions.length, 0
+    ) + questionIndex;
+
+  document.getElementById("bar").style.width =
+    (completed / total * 100) + "%";
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").disabled = true;
+
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+
+  item.a.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.textContent = choice;
+    button.className = "option";
     button.onclick = () => checkAnswer(index);
     choices.appendChild(button);
   });
 }
+
 function checkAnswer(selected) {
   if (answered) return;
   answered = true;
+
   const item = levels[levelIndex].questions[questionIndex];
-  const buttons = document.querySelectorAll(".option");
+  const buttons = document.querySelectorAll("#choices .option");
+
   if (selected === item.correct) {
     score += 10;
-    document.getElementById("feedback").textContent = "✅ Correct! " + item.explain;
+    document.getElementById("feedback").textContent =
+      "✅ Correct! " + item.explain;
   } else {
-    document.getElementById("feedback").textContent = "❌ Not quite! Correct answer: " + item.a[item.correct] + ". " + item.explain;
+    document.getElementById("feedback").textContent =
+      "❌ Not quite! Correct answer: " +
+      item.a[item.correct] + ". " + item.explain;
   }
+
   buttons.forEach((button, index) => {
     button.disabled = true;
-    if (index === item.correct) button.style.background = "#b9f2d1";
-    if (index === selected && selected !== item.correct) button.style.background = "#ffcaca";
+
+    if (index === item.correct) {
+      button.style.background = "#b9f2d1";
+    }
+
+    if (index === selected && selected !== item.correct) {
+      button.style.background = "#ffcaca";
+    }
   });
+
   document.getElementById("score").textContent = score;
   document.getElementById("next").disabled = false;
 }
+
 function nextQuestion() {
   questionIndex++;
-  if (questionIndex >= levels[levelIndex].questions.length) { levelIndex++; questionIndex = 0; }
-  if (levelIndex >= levels.length) showResults(); else showQuestion();
+
+  if (questionIndex >= levels[levelIndex].questions.length) {
+    levelIndex++;
+    questionIndex = 0;
+  }
+
+  if (levelIndex >= levels.length) {
+    showResults();
+  } else {
+    showQuestion();
+  }
 }
+
 function showResults() {
   document.getElementById("game").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
-  document.getElementById("finalScore").textContent = "⭐ Your Score: " + score + " / 120";
+
+  document.getElementById("resultName").textContent = student.name;
+  document.getElementById("resultGrade").textContent = student.grade;
+  document.getElementById("resultSection").textContent =
+    student.section || "Not provided";
+
+  document.getElementById("finalScore").textContent =
+    "⭐ Your Score: " + score + " / 120";
+
   let award = "";
-  if (score >= 100) award = "🥇 Grammar Superstar!";
-  else if (score >= 70) award = "🥈 Grammar Achiever!";
-  else award = "🌟 Grammar Explorer! Keep practicing!";
+
+  if (score >= 100) {
+    award = "🥇 Grammar Superstar!";
+  } else if (score >= 70) {
+    award = "🥈 Grammar Achiever!";
+  } else {
+    award = "🌟 Grammar Explorer! Keep practicing!";
+  }
+
   document.getElementById("award").textContent = award;
 }
+
+/* PWA SERVICE WORKER */
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service worker registration failed:", error));
+      .catch(error =>
+        console.error("Service worker registration failed:", error)
+      );
   });
 }
 </script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "adjective-quest-v1";
+const CACHE_NAME = "adjective-quest-v2";
 
 const APP_FILES = [
   "./",
